@@ -1,0 +1,958 @@
+/* ==========================================================================
+       1. Design Tokens & Custom Properties
+       ========================================================================== */
+:root {
+    --navy-950: #051526;
+    --navy-900: #0A2540;
+    --navy-800: #0F345B;
+    --navy-700: #18497A;
+
+    --cyan-600: #0077B6;
+    --cyan-500: #0096C7;
+    --cyan-400: #00B4D8;
+    --cyan-100: #E0F7FA;
+    --cyan-50: #F0FAFC;
+
+    --bg-page: #F0F4F8;
+    --white: #FFFFFF;
+    --charcoal: #1E293B;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-400: #94A3B8;
+    --border-subtle: #CBD5E1;
+    --border-light: #E2E8F0;
+    --input-bg: #F8FAFC;
+
+    --error-red: #DC2626;
+    --error-bg: #FEF2F2;
+    --error-border: #FCA5A5;
+
+    --success-emerald: #059669;
+    --success-bg: #ECFDF5;
+    --success-border: #A7F3D0;
+
+    --warning-amber: #D97706;
+
+    --shadow-shell: 0 25px 55px -12px rgba(10, 37, 64, 0.18), 0 8px 20px -6px rgba(10, 37, 64, 0.08);
+    --shadow-btn: 0 10px 22px -6px rgba(0, 119, 182, 0.4);
+    --radius-xl: 1.35rem;
+    --radius-lg: 0.875rem;
+    --radius-md: 0.625rem;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+       2. Reset & Base Typography
+       ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-page);
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 180, 216, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(10, 37, 64, 0.1) 0%, transparent 45%);
+    color: var(--charcoal);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/* ==========================================================================
+       3. Split-Screen Layout Container (Flexbox)
+       ========================================================================== */
+.auth-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+}
+
+.split-shell {
+    width: 100%;
+    max-width: 1120px;
+    display: flex;
+    flex-direction: row;
+    background-color: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-shell);
+    border: 1px solid rgba(203, 213, 225, 0.7);
+    overflow: hidden;
+}
+
+/* ==================== LEFT PANEL: BRAND & VISUAL SHOWCASE ==================== */
+.brand-showcase {
+    position: relative;
+    flex: 0 0 46%;
+    background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
+    color: var(--white);
+    padding: 3rem 2.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* Subtle Geometric Mesh Background SVG */
+.mesh-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+/* Glowing Ambient Orbs */
+.brand-showcase::before,
+.brand-showcase::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.brand-showcase::before {
+    width: 300px;
+    height: 300px;
+    top: -90px;
+    right: -90px;
+    background: radial-gradient(circle, rgba(0, 180, 216, 0.28) 0%, transparent 70%);
+}
+
+.brand-showcase::after {
+    width: 260px;
+    height: 260px;
+    bottom: -80px;
+    left: -80px;
+    background: radial-gradient(circle, rgba(0, 119, 182, 0.32) 0%, transparent 70%);
+}
+
+.showcase-top,
+.showcase-middle,
+.showcase-bottom {
+    position: relative;
+    z-index: 1;
+}
+
+/* Brand Header */
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.brand-emblem {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--cyan-600), var(--cyan-400));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    box-shadow: 0 6px 16px rgba(0, 180, 216, 0.4);
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+}
+
+.brand-title span {
+    color: var(--cyan-400);
+}
+
+/* Dynamic Welcome Copy */
+.welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background-color: rgba(0, 180, 216, 0.14);
+    border: 1px solid rgba(0, 180, 216, 0.35);
+    color: var(--cyan-400);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+}
+
+.welcome-heading {
+    font-size: 1.95rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.75rem;
+    transition: opacity 0.25s ease;
+}
+
+.welcome-subtext {
+    font-size: 0.94rem;
+    color: #CBD5E1;
+    line-height: 1.6;
+}
+
+/* Vector Dashboard & Security Illustration */
+.illustration-box {
+    margin: 1.75rem 0;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6px);
+}
+
+.illustration-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 3 Key Platform Highlights */
+.highlights-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.86rem;
+    color: #E2E8F0;
+}
+
+.highlight-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: rgba(0, 180, 216, 0.18);
+    border: 1px solid rgba(0, 180, 216, 0.4);
+    color: var(--cyan-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ==================== RIGHT PANEL: AUTHENTICATION CARD ==================== */
+.auth-form-panel {
+    flex: 1 1 54%;
+    padding: 2.75rem 3.25rem;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-inner {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+/* Segmented View Switcher Pill */
+.view-switcher {
+    display: flex;
+    background-color: var(--bg-page);
+    padding: 0.32rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border-light);
+    margin-bottom: 1.75rem;
+}
+
+.switch-tab {
+    flex: 1;
+    padding: 0.62rem 1rem;
+    border: none;
+    border-radius: 0.55rem;
+    background: transparent;
+    color: var(--slate-600);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.switch-tab:hover:not(.is-active) {
+    color: var(--navy-900);
+}
+
+.switch-tab.is-active {
+    background-color: var(--white);
+    color: var(--navy-900);
+    box-shadow: 0 2px 8px rgba(10, 37, 64, 0.08);
+}
+
+/* View Visibility & Smooth Entrance */
+.auth-view {
+    display: none;
+    animation: viewFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-view.is-active {
+    display: block;
+}
+
+@keyframes viewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-header {
+    margin-bottom: 1.5rem;
+}
+
+.form-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--navy-900);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+}
+
+.form-subtitle {
+    font-size: 0.92rem;
+    color: var(--slate-600);
+}
+
+/* Feedback Banners (Success & Info) */
+.feedback-banner {
+    display: none;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.35rem;
+    animation: viewFadeIn 0.3s ease;
+}
+
+.feedback-banner.is-visible {
+    display: flex;
+}
+
+.feedback-banner.is-success {
+    background-color: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: #065F46;
+}
+
+.feedback-banner.is-info {
+    background-color: var(--cyan-50);
+    border: 1px solid rgba(0, 180, 216, 0.35);
+    color: var(--navy-900);
+}
+
+.banner-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+
+.banner-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.is-success .banner-icon {
+    background-color: var(--success-emerald);
+    color: var(--white);
+}
+
+.is-info .banner-icon {
+    background-color: var(--cyan-600);
+    color: var(--white);
+}
+
+.banner-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.15rem;
+}
+
+.banner-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+}
+
+.banner-action-btn {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0.32rem 0.75rem;
+    border-radius: 6px;
+    background-color: var(--success-emerald);
+    color: var(--white);
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.banner-action-btn:hover {
+    opacity: 0.9;
+}
+
+.banner-close {
+    background: transparent;
+    border: none;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    padding: 0.2rem;
+    border-radius: 6px;
+}
+
+.banner-close:hover {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Inline Forgot Password Reset Box */
+.reset-box {
+    display: none;
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    margin-bottom: 1.35rem;
+    animation: viewFadeIn 0.25s ease;
+}
+
+.reset-box.is-open {
+    display: block;
+}
+
+.reset-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+}
+
+.reset-box-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--navy-900);
+}
+
+.reset-box-text {
+    font-size: 0.8rem;
+    color: var(--slate-600);
+    margin-bottom: 0.75rem;
+}
+
+.reset-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.reset-input {
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.5rem;
+    border: 1.5px solid var(--border-subtle);
+    background-color: var(--white);
+    font-size: 0.86rem;
+    color: var(--charcoal);
+    outline: none;
+}
+
+.reset-input:focus {
+    border-color: var(--cyan-600);
+}
+
+.reset-send-btn {
+    padding: 0.6rem 0.95rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: var(--navy-900);
+    color: var(--white);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--transition-fast);
+}
+
+.reset-send-btn:hover {
+    background-color: var(--cyan-600);
+}
+
+/* Form Controls & Fields */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--slate-600);
+    margin-bottom: 0.4rem;
+}
+
+.req-star {
+    color: var(--error-red);
+    margin-left: 2px;
+}
+
+.input-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.field-lead-icon {
+    position: absolute;
+    left: 0.9rem;
+    color: var(--slate-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: color var(--transition-fast);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.78rem 2.75rem 0.78rem 2.65rem;
+    font-size: 0.93rem;
+    color: var(--charcoal);
+    background-color: var(--input-bg);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-input::placeholder {
+    color: var(--slate-400);
+}
+
+.form-input:hover:not(:focus):not(.is-invalid):not(.is-valid) {
+    border-color: var(--slate-400);
+    background-color: var(--white);
+}
+
+.form-input:focus {
+    background-color: var(--white);
+    border-color: var(--cyan-600);
+    box-shadow: 0 0 0 3.5px rgba(0, 119, 182, 0.14);
+}
+
+.form-input:focus~.field-lead-icon,
+.input-field-wrap:focus-within .field-lead-icon {
+    color: var(--cyan-600);
+}
+
+/* Validation Border & Background States */
+.form-input.is-invalid {
+    border-color: var(--error-red);
+    background-color: var(--error-bg);
+}
+
+.form-input.is-invalid:focus {
+    box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.14);
+}
+
+.form-input.is-valid {
+    border-color: var(--success-emerald);
+    background-color: var(--white);
+}
+
+.form-input.is-valid:focus {
+    box-shadow: 0 0 0 3.5px rgba(5, 150, 105, 0.14);
+}
+
+/* Show / Hide Password Eye Toggle Button */
+.eye-toggle-btn {
+    position: absolute;
+    right: 0.65rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--slate-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.eye-toggle-btn:hover {
+    color: var(--navy-900);
+    background-color: rgba(15, 23, 42, 0.06);
+}
+
+.eye-toggle-btn:focus-visible {
+    outline: 2px solid var(--cyan-600);
+}
+
+.eye-toggle-btn .icon-eye-off {
+    display: none;
+}
+
+.eye-toggle-btn.is-shown .icon-eye {
+    display: none;
+}
+
+.eye-toggle-btn.is-shown .icon-eye-off {
+    display: block;
+    color: var(--cyan-600);
+}
+
+/* Field-Level Validation Message */
+.field-error {
+    display: none;
+    font-size: 0.79rem;
+    font-weight: 500;
+    color: var(--error-red);
+    margin-top: 0.35rem;
+}
+
+.field-error.is-visible {
+    display: block;
+}
+
+/* Live Password Strength Meter & Checklist (Registration) */
+.strength-panel {
+    margin-top: 0.55rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 0.55rem;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-light);
+}
+
+.strength-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--slate-600);
+    margin-bottom: 0.4rem;
+}
+
+.strength-bars {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 0.55rem;
+}
+
+.strength-bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--border-subtle);
+    transition: background-color var(--transition-fast);
+}
+
+.strength-panel[data-score="1"] .strength-bar:nth-child(1) {
+    background-color: var(--error-red);
+}
+
+.strength-panel[data-score="2"] .strength-bar:nth-child(-n+2) {
+    background-color: var(--warning-amber);
+}
+
+.strength-panel[data-score="3"] .strength-bar:nth-child(-n+3) {
+    background-color: var(--cyan-500);
+}
+
+.strength-panel[data-score="4"] .strength-bar {
+    background-color: var(--success-emerald);
+}
+
+.strength-checklist {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+    font-size: 0.74rem;
+    color: var(--slate-500);
+}
+
+.check-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: color var(--transition-fast);
+}
+
+.check-rule::before {
+    content: '○';
+    font-weight: 700;
+}
+
+.check-rule.is-met {
+    color: var(--success-emerald);
+    font-weight: 600;
+}
+
+.check-rule.is-met::before {
+    content: '✓';
+}
+
+/* Remember Me & Forgot Password Row */
+.form-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: -0.15rem;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--slate-600);
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.6px solid var(--border-subtle);
+    background-color: var(--input-bg);
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.custom-checkbox:checked {
+    background-color: var(--cyan-600);
+    border-color: var(--cyan-600);
+}
+
+.custom-checkbox:checked::before {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid var(--white);
+    border-bottom: 2px solid var(--white);
+    transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.forgot-link {
+    background: none;
+    border: none;
+    color: var(--cyan-600);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color var(--transition-fast);
+}
+
+.forgot-link:hover {
+    color: var(--navy-900);
+    text-decoration: underline;
+}
+
+/* Primary Submit Button with Loading Spinner */
+.submit-btn {
+    margin-top: 0.35rem;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--navy-900) 0%, var(--cyan-600) 100%);
+    color: var(--white);
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    box-shadow: var(--shadow-btn);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast), opacity var(--transition-fast);
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -6px rgba(0, 119, 182, 0.48);
+    filter: brightness(1.06);
+}
+
+.submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.78;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.35);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spinLoader 0.75s linear infinite;
+}
+
+.submit-btn.is-loading .btn-spinner {
+    display: inline-block;
+}
+
+.submit-btn.is-loading .btn-arrow {
+    display: none;
+}
+
+@keyframes spinLoader {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Bottom Navigation Switch Prompt */
+.switch-footer {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-light);
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--slate-600);
+}
+
+.switch-link-btn {
+    background: none;
+    border: none;
+    color: var(--cyan-600);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 0.25rem;
+    transition: color var(--transition-fast);
+}
+
+.switch-link-btn:hover {
+    color: var(--navy-900);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+       4. Responsive Design (Tablet & Mobile <= 920px)
+       ========================================================================== */
+@media (max-width: 920px) {
+    .auth-page {
+        padding: 1.25rem 1rem;
+    }
+
+    .split-shell {
+        flex-direction: column;
+        max-width: 540px;
+    }
+
+    .brand-showcase {
+        flex: none;
+        width: 100%;
+        padding: 2rem 1.75rem;
+    }
+
+    .brand-logo {
+        margin-bottom: 1.15rem;
+    }
+
+    .welcome-heading {
+        font-size: 1.55rem;
+    }
+
+    /* Compact Showcase on Mobile so Form Stays Immediately Accessible */
+    .illustration-box,
+    .highlights-list {
+        display: none;
+    }
+
+    .auth-form-panel {
+        flex: none;
+        width: 100%;
+        padding: 2rem 1.75rem 2.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 0.85rem 0.65rem;
+    }
+
+    .brand-showcase {
+        padding: 1.6rem 1.35rem;
+    }
+
+    .auth-form-panel {
+        padding: 1.65rem 1.35rem 2rem;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+    }
+
+    .reset-row {
+        flex-direction: column;
+    }
+
+    .form-options-row {
+        flex-wrap: wrap;
+    }
+}

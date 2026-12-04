@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexaPortal | Sign In &amp; Create Account</title>
+    <!-- Load Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="auth-page">
+        <div class="split-shell">
+            <!-- ====================================================================
+           LEFT PANEL: BRAND SHOWCASE & DYNAMIC WELCOME MESSAGE
+           ==================================================================== -->
+            <aside class="brand-showcase" aria-label="NexaPortal Workspace Overview">
+                <!-- Subtle Geometric Mesh Grid SVG -->
+                <svg class="mesh-bg" viewBox="0 0 400 600" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <defs>
+                        <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+                            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00B4D8" stroke-width="0.7" />
+                        </pattern>
+                    </defs>
+                    <rect width="400" height="600" fill="url(#gridPattern)" />
+                </svg>
+
+                <div class="showcase-top">
+                    <!-- Brand Logo -->
+                    <div class="brand-logo">
+                        <div class="brand-emblem" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <span class="brand-title">Nexa<span>Portal</span></span>
+                    </div>
+
+                    <div class="welcome-badge" id="showcase-badge">Enterprise Cloud Workspace</div>
+                    <h2 class="welcome-heading" id="showcase-heading">Welcome back to your unified workspace.</h2>
+                    <p class="welcome-subtext" id="showcase-subtext">
+                        Sign in to access real-time analytics, encrypted team collaboration, and automated cloud
+                        deployments.
+                    </p>
+                </div>
+
+                <!-- Custom Crisp Vector Dashboard & Security Illustration -->
+                <div class="showcase-middle">
+                    <div class="illustration-box" aria-hidden="true">
+                        <svg class="illustration-svg" viewBox="0 0 360 185" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer App Window -->
+                            <rect x="8" y="8" width="344" height="169" rx="12" fill="#051526" stroke="#00B4D8"
+                                stroke-opacity="0.35" stroke-width="1.2" />
+                            <!-- Top Browser Bar -->
+                            <circle cx="24" cy="22" r="3.5" fill="#EF4444" fill-opacity="0.8" />
+                            <circle cx="36" cy="22" r="3.5" fill="#F59E0B" fill-opacity="0.8" />
+                            <circle cx="48" cy="22" r="3.5" fill="#10B981" fill-opacity="0.8" />
+                            <rect x="70" y="18" width="120" height="8" rx="4" fill="#18497A" />
+
+                            <!-- Left Sidebar -->
+                            <rect x="20" y="40" width="68" height="122" rx="8" fill="#0A2540" />
+                            <rect x="30" y="52" width="48" height="7" rx="3.5" fill="#00B4D8" />
+                            <rect x="30" y="68" width="40" height="6" rx="3" fill="#334155" />
+                            <rect x="30" y="82" width="44" height="6" rx="3" fill="#334155" />
+                            <rect x="30" y="96" width="36" height="6" rx="3" fill="#334155" />
+
+                            <!-- Analytics Chart Panel -->
+                            <rect x="100" y="40" width="150" height="72" rx="8" fill="#0A2540" stroke="#0077B6"
+                                stroke-opacity="0.4" />
+                            <path d="M114 94 L138 78 L162 84 L188 60 L214 66 L236 50" stroke="#00B4D8"
+                                stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="188" cy="60" r="4" fill="#00B4D8" />
+                            <circle cx="236" cy="50" r="4" fill="#38BDF8" />
+
+                            <!-- Bottom Metric Cards -->
+                            <rect x="100" y="122" width="70" height="40" rx="8" fill="#0A2540" />
+                            <rect x="110" y="132" width="34" height="6" rx="3" fill="#00B4D8" />
+                            <rect x="110" y="144" width="48" height="6" rx="3" fill="#334155" />
+
+                            <rect x="180" y="122" width="70" height="40" rx="8" fill="#0A2540" />
+                            <rect x="190" y="132" width="38" height="6" rx="3" fill="#10B981" />
+                            <rect x="190" y="144" width="46" height="6" rx="3" fill="#334155" />
+
+                            <!-- Right Security Shield Card -->
+                            <rect x="262" y="40" width="78" height="122" rx="10" fill="url(#shieldCardGrad)"
+                                stroke="#00B4D8" stroke-opacity="0.5" />
+                            <path
+                                d="M301 66 L321 75 V91 C321 104 312.5 115.5 301 119 C289.5 115.5 281 104 281 91 V75 L301 66 Z"
+                                fill="#0077B6" fill-opacity="0.35" stroke="#00B4D8" stroke-width="2" />
+                            <polyline points="293 92 299 98 310 86" stroke="#FFFFFF" stroke-width="2.4"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <rect x="278" y="132" width="46" height="6" rx="3" fill="#00B4D8" />
+                            <rect x="284" y="144" width="34" height="5" rx="2.5" fill="#64748B" />
+
+                            <defs>
+                                <linearGradient id="shieldCardGrad" x1="262" y1="40" x2="340" y2="162"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#0F345B" />
+                                    <stop offset="100%" stop-color="#051526" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 3 Key Security & Platform Highlights -->
+                <div class="showcase-bottom">
+                    <ul class="highlights-list">
+                        <li class="highlight-item">
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span>End-to-end AES-256 encrypted session security</span>
+                        </li>
+                        <li class="highlight-item">
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span>Instant multi-device sync across desktop &amp; mobile</span>
+                        </li>
+                        <li class="highlight-item">
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span>99.99% guaranteed cloud uptime SLA</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- ====================================================================
+           RIGHT PANEL: INTERACTIVE LOGIN & REGISTRATION FORMS
+           ==================================================================== -->
+            <section class="auth-form-panel" aria-label="Authentication Forms">
+                <div class="auth-inner">
+                    <!-- Segmented View Switcher Tabs -->
+                    <div class="view-switcher" role="tablist" aria-label="Switch between Login and Registration">
+                        <button type="button" role="tab" id="tab-login" class="switch-tab is-active"
+                            aria-selected="true" aria-controls="view-login" data-target-view="login">
+                            Sign In
+                        </button>
+                        <button type="button" role="tab" id="tab-register" class="switch-tab" aria-selected="false"
+                            aria-controls="view-register" data-target-view="register">
+                            Create Account
+                        </button>
+                    </div>
+
+                    <!-- ================================================================
+               VIEW 1: LOGIN PAGE FORM
+               ================================================================ -->
+                    <div id="view-login" class="auth-view is-active" role="tabpanel" aria-labelledby="tab-login">
+                        <header class="form-header">
+                            <h1 class="form-title">Sign in to NexaPortal</h1>
+                            <p class="form-subtitle">Enter your credentials to access your account.</p>
+                        </header>
+
+                        <!-- Login Feedback Banner -->
+                        <div id="login-banner" class="feedback-banner is-success" role="status" aria-live="polite">
+                            <div class="banner-left">
+                                <span class="banner-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <div id="login-banner-title" class="banner-title">Welcome Back!</div>
+                                    <p id="login-banner-desc" class="banner-desc">Authentication successful. Redirecting
+                                        to your workspace...</p>
+                                </div>
+                            </div>
+                            <button type="button" class="banner-close" data-close-banner="login-banner"
+                                aria-label="Dismiss notification">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Interactive Forgot Password Inline Panel -->
+                        <div id="forgot-reset-box" class="reset-box" aria-label="Reset Password">
+                            <div class="reset-box-header">
+                                <span class="reset-box-title">Reset your password</span>
+                                <button type="button" id="close-reset-btn" class="banner-close"
+                                    aria-label="Close password reset">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="reset-box-text">Enter your account email and we will send a secure password
+                                recovery link.</p>
+                            <div class="reset-row">
+                                <input type="email" id="reset-email-input" class="reset-input"
+                                    placeholder="you@company.com" />
+                                <button type="button" id="send-reset-btn" class="reset-send-btn">Send Link</button>
+                            </div>
+                            <p id="reset-error" class="field-error" role="alert"></p>
+                        </div>
+
+                        <form id="login-form" class="auth-form" novalidate>
+                            <!-- Email Address -->
+                            <div class="form-group">
+                                <label for="login-email" class="form-label">Email Address <span
+                                        class="req-star">*</span></label>
+                                <div class="input-field-wrap">
+                                    <input type="email" id="login-email" name="loginEmail" class="form-input"
+                                        placeholder="name@company.com" autocomplete="email" required
+                                        aria-required="true" aria-invalid="false"
+                                        aria-describedby="login-email-error" />
+                                    <span class="field-lead-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                            </path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p id="login-email-error" class="field-error" role="alert"></p>
+                            </div>
+
+                            <!-- Password with Show/Hide Toggle -->
+                            <div class="form-group">
+                                <label for="login-password" class="form-label">Password <span
+                                        class="req-star">*</span></label>
+                                <div class="input-field-wrap">
+                                    <input type="password" id="login-password" name="loginPassword" class="form-input"
+                                        placeholder="Enter your password" autocomplete="current-password" required
+                                        aria-required="true" aria-invalid="false"
+                                        aria-describedby="login-password-error" />
+                                    <span class="field-lead-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                    </span>
+                                    <button type="button" class="eye-toggle-btn" data-toggle-password="login-password"
+                                        aria-label="Show password" aria-pressed="false">
+                                        <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                            </path>
+                                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <p id="login-password-error" class="field-error" role="alert"></p>
+                            </div>
+
+                            <!-- Remember Me & Forgot Password -->
+                            <div class="form-options-row">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="remember-me" class="custom-checkbox" />
+                                    <span>Remember me</span>
+                                </label>
+
+                                <button type="button" id="forgot-password-btn" class="forgot-link">
+                                    Forgot password?
+                                </button>
+                            </div>
+
+                            <!-- Login Submit Button -->
+                            <button type="submit" id="login-submit-btn" class="submit-btn">
+                                <span class="btn-spinner" aria-hidden="true"></span>
+                                <span class="btn-text">Log In</span>
+                                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.3" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Switch to Registration Link -->
+                        <footer class="switch-footer">
+                            Don’t have an account?
+                            <button type="button" class="switch-link-btn" data-target-view="register">
+                                Create an account
+                            </button>
+                        </footer>
+                    </div>
+
+                    <!-- ================================================================
+               VIEW 2: REGISTRATION PAGE FORM
+               ================================================================ -->
+                    <div id="view-register" class="auth-view" role="tabpanel" aria-labelledby="tab-register">
+                        <header class="form-header">
+                            <h1 class="form-title">Create your account</h1>
+                            <p class="form-subtitle">Get started with your free NexaPortal workspace in seconds.</p>
+                        </header>
+
+                        <!-- Registration Success Banner -->
+                        <div id="register-banner" class="feedback-banner is-success" role="status" aria-live="polite">
+                            <div class="banner-left">
+                                <span class="banner-icon" aria-hidden="true">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <div>
+                                    <div class="banner-title">Account Created Successfully!</div>
+                                    <p id="register-banner-desc" class="banner-desc">
+                                        Your workspace profile is ready. You can now sign in with your new credentials.
+                                    </p>
+                                    <button type="button" id="proceed-to-login-btn" class="banner-action-btn">
+                                        Continue to Sign In &rarr;
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" class="banner-close" data-close-banner="register-banner"
+                                aria-label="Dismiss notification">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <form id="register-form" class="auth-form" novalidate>
+                            <!-- Full Name -->
+                            <div class="form-group">
+                                <label for="reg-name" class="form-label">Full Name <span
+                                        class="req-star">*</span></label>
+                                <div class="input-field-wrap">
+                                    <input type="text" id="reg-name" name="regName" class="form-input"
+                                        placeholder="e.g., M Ahmad Aleem" autocomplete="name" required
+                                        aria-required="true" aria-invalid="false" aria-describedby="reg-name-error" />
+                                    <span class="field-lead-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p id="reg-name-error" class="field-error" role="alert"></p>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="form-group">
+                                <label for="reg-email" class="form-label">Email Address <span
+                                        class="req-star">*</span></label>
+                                <div class="input-field-wrap">
+                                    <input type="email" id="reg-email" name="regEmail" class="form-input"
+                                        placeholder="name@company.com" autocomplete="email" required
+                                        aria-required="true" aria-invalid="false" aria-describedby="reg-email-error" />
+                                    <span class="field-lead-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                            </path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p id="reg-email-error" class="field-error" role="alert"></p>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="form-group">
+                                <label for="reg-phone" class="form-label">Phone Number <span
+                                        class="req-star">*</span></label>
+                                <div class="input-field-wrap">
+                                    <input type="tel" id="reg-phone" name="regPhone" class="form-input"
+                                        placeholder="+92 300 1234567" autocomplete="tel" required aria-required="true"
+                                        aria-invalid="false" aria-describedby="reg-phone-error" />
+                                    <span class="field-lead-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                                            </path>
+                                        </svg>
+                                    </span>
+                                </div>
+                                <p id="reg-phone-error" class="field-error" role="alert"></p>
+                            </div>
+
+                            <!-- Password with Show/Hide Toggle & Live Strength Meter -->
+                            <div class="form-group">
+                                <label for="reg-password" class="form-label">Password <span
+                                        class="req-star">*</span></label>
+                                <div class="input-field-wrap">
+                                    <input type="password" id="reg-password" name="regPassword" class="form-input"
+                                        placeholder="Create a strong password" autocomplete="new-password" required
+                                        aria-required="true" aria-invalid="false"
+                                        aria-describedby="reg-password-error" />
+                                    <span class="field-lead-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                        </svg>
+                                    </span>
+                                    <button type="button" class="eye-toggle-btn" data-toggle-password="reg-password"
+                                        aria-label="Show password" aria-pressed="false">
+                                        <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                            </path>
+                                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <p id="reg-password-error" class="field-error" role="alert"></p>
+
+                                <!-- Live Password Strength Meter & Checklist -->
+                                <div id="strength-panel" class="strength-panel" data-score="0">
+                                    <div class="strength-header">
+                                        <span>Password strength</span>
+                                        <span id="strength-label">Enter password</span>
+                                    </div>
+                                    <div class="strength-bars" aria-hidden="true">
+                                        <span class="strength-bar"></span>
+                                        <span class="strength-bar"></span>
+                                        <span class="strength-bar"></span>
+                                        <span class="strength-bar"></span>
+                                    </div>
+                                    <ul class="strength-checklist">
+                                        <li id="rule-length" class="check-rule">8+ characters</li>
+                                        <li id="rule-upper" class="check-rule">Uppercase letter</li>
+                                        <li id="rule-lower" class="check-rule">Lowercase letter</li>
+                                        <li id="rule-number" class="check-rule">Number or symbol</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password with Show/Hide Toggle -->
+                            <div class="form-group">
+                                <label for="reg-confirm" class="form-label">Confirm Password <span
+                                        class="req-star">*</span></label>
+                                <div class="input-field-wrap">
+                                    <input type="password" id="reg-confirm" name="regConfirm" class="form-input"
+                                        placeholder="Re-enter your password" autocomplete="new-password" required
+                                        aria-required="true" aria-invalid="false"
+                                        aria-describedby="reg-confirm-error" />
+                                    <span class="field-lead-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                            <polyline points="9 12 11 14 15 10"></polyline>
+                                        </svg>
+                                    </span>
+                                    <button type="button" class="eye-toggle-btn" data-toggle-password="reg-confirm"
+                                        aria-label="Show confirm password" aria-pressed="false">
+                                        <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <path
+                                                d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24">
+                                            </path>
+                                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <p id="reg-confirm-error" class="field-error" role="alert"></p>
+                            </div>
+
+                            <!-- Register Submit Button -->
+                            <button type="submit" id="register-submit-btn" class="submit-btn">
+                                <span class="btn-spinner" aria-hidden="true"></span>
+                                <span class="btn-text">Create Account</span>
+                                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2.3" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Switch to Login Link -->
+                        <footer class="switch-footer">
+                            Already have an account?
+                            <button type="button" class="switch-link-btn" data-target-view="login">
+                                Sign in
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ========================================================================
+       ES6 JAVASCRIPT: VIEW SWITCHING, PASSWORD TOGGLES & FORM VALIDATION
+       ======================================================================== -->
+    <script src="script.js"></script>
+</body>
+
+</html>
